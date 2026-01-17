@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Livescore Ping Pong</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🏓 Ping Pong Live Results</h1>
+
+        <div class="grid">
+            {% for match in matches %}
+            <a href="/match/{{ match['id'] }}" class="card" id="card-{{ match['id'] }}">
+                <div class="status-badge {{ match['status'] }}">{{ match['status'] }}</div>
+
+                <div class="players">
+                    <div class="player-row">
+                        <span class="p-name">{{ match['p1'] }}</span>
+                        <span class="score" id="s1-{{ match['id'] }}">{{ match['score1'] }}</span>
+                    </div>
+                    <div class="player-row">
+                        <span class="p-name">{{ match['p2'] }}</span>
+                        <span class="score" id="s2-{{ match['id'] }}">{{ match['score2'] }}</span>
+                    </div>
+                </div>
+
+                <div class="sets">
+                    Sets: <span id="sets-{{ match['id'] }}">{{ match['sets1'] }} - {{ match['sets2'] }}</span>
+                </div>
+            </a>
+            {% end %}
+        </div>
+    </div>
+
+    <script>
+        const ws = new WebSocket("ws://" + location.host + "/ws");
+
+        ws.onmessage = function(event) {
+            const data = JSON.parse(event.data);
+            const s1 = document.getElementById("s1-" + data.id);
+            if(s1) {
+                s1.innerText = data.score1;
+                document.getElementById("s2-" + data.id).innerText = data.score2;
+                document.getElementById("sets-" + data.id).innerText = data.sets1 + " - " + data.sets2;
+
+                const card = document.getElementById("card-" + data.id);
+                const badge = card.querySelector(".status-badge");
+                badge.innerText = data.status;
+                badge.className = "status-badge " + data.status;
+            }
+        };
+    </script>
+</body>
+</html>

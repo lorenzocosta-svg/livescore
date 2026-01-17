@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Dettaglio Match</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container detail-view">
+        <a href="/" class="back-btn">← Torna alla lista</a>
+
+        <div class="scoreboard">
+            <div class="status-badge {{ match['status'] }}" id="status-badge">{{ match['status'] }}</div>
+            <div class="score-row">
+                <div class="p-box">
+                    <h2>{{ match['p1'] }}</h2>
+                    <div class="big-score" id="d-s1">{{ match['score1'] }}</div>
+                    <div class="set-score" id="d-set1">Sets: {{ match['sets1'] }}</div>
+                </div>
+                <div class="vs">VS</div>
+                <div class="p-box">
+                    <h2>{{ match['p2'] }}</h2>
+                    <div class="big-score" id="d-s2">{{ match['score2'] }}</div>
+                    <div class="set-score" id="d-set2">Sets: {{ match['sets2'] }}</div>
+                </div>
+            </div>
+        </div>
+
+        <h3>Cronaca Live</h3>
+        <ul id="event-list" class="event-list">
+            {% for evt in match['events'] %}
+            <li>
+                <span class="time">{{ evt['time'] }}</span>
+                <span class="icon">{{ evt['icon'] }}</span>
+                {{ evt['text'] }}
+            </li>
+            {% end %}
+        </ul>
+    </div>
+
+    <script>
+        const ws = new WebSocket("ws://" + location.host + "/ws");
+        const currentMatchId = "{{ match['id'] }}";
+
+        ws.onmessage = function(event) {
+            const data = JSON.parse(event.data);
+
+            if(data.id === currentMatchId) {
+                document.getElementById("d-s1").innerText = data.score1;
+                document.getElementById("d-s2").innerText = data.score2;
+                document.getElementById("d-set1").innerText = "Sets: " + data.sets1;
+                document.getElementById("d-set2").innerText = "Sets: " + data.sets2;
+
+                const badge = document.getElementById("status-badge");
+                badge.innerText = data.status;
+                badge.className = "status-badge " + data.status;
+
+                if(data.events.length > 0) {
+                    const latest = data.events[0];
+                    const list = document.getElementById("event-list");
+                    const li = document.createElement("li");
+                    li.innerHTML = `<span class="time">${latest.time}</span> <span class="icon">${latest.icon}</span> ${latest.text}`;
+                    list.prepend(li);
+                }
+            }
+        };
+    </script>
+</body>
+</html>

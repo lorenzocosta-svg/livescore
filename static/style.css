@@ -1,0 +1,35 @@
+body { font-family: sans-serif; background: #eee; margin: 0; padding: 20px; }
+.container { max-width: 800px; margin: 0 auto; }
+h1 { text-align: center; color: #333; }
+a { text-decoration: none; color: inherit; }
+
+/* Griglia Home */
+.grid { display: grid; gap: 15px; }
+.card { background: white; padding: 15px; border-radius: 8px; display: block; border-left: 5px solid #ccc; }
+.card:hover { transform: scale(1.01); box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+
+.players { display: flex; justify-content: space-between; margin: 10px 0; }
+.player-row { display: flex; flex-direction: column; align-items: center; width: 45%; }
+.p-name { font-weight: bold; margin-bottom: 5px; }
+.score { font-size: 1.5em; font-weight: bold; color: #2c3e50; }
+.sets { text-align: center; color: #777; font-size: 0.9em; background: #f9f9f9; padding: 5px; border-radius: 4px; }
+
+/* Status */
+.status-badge { display: inline-block; padding: 3px 8px; border-radius: 4px; color: white; font-size: 0.8em; font-weight: bold; }
+.LIVE { background-color: #e74c3c; border-left-color: #c0392b; animation: pulse 2s infinite; }
+.TERMINATO { background-color: #7f8c8d; }
+.PROGRAMMATO { background-color: #f39c12; }
+
+/* Dettaglio */
+.scoreboard { background: white; padding: 20px; border-radius: 8px; text-align: center; margin-bottom: 20px; }
+.score-row { display: flex; justify-content: space-around; align-items: center; margin-top: 15px; }
+.big-score { font-size: 3em; font-weight: bold; color: #2c3e50; }
+.vs { font-weight: bold; color: #ccc; }
+.back-btn { background: #333; color: white; padding: 5px 10px; border-radius: 4px; display: inline-block; margin-bottom: 10px; }
+
+.event-list { list-style: none; padding: 0; }
+.event-list li { background: white; padding: 10px; border-bottom: 1px solid #eee; display: flex; align-items: center; }
+.time { color: #888; font-family: monospace; margin-right: 10px; }
+.icon { font-size: 1.2em; margin-right: 10px; width: 25px; text-align: center; }
+
+@keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.7; } 100% { opacity: 1; } }
